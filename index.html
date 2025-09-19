@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jack vs Sol - Mini Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="start-screen" id="startScreen">
+            <h1>Jack vs Sol</h1>
+            <p>
+                Giúp Jack nhảy qua bé Sol!<br>
+                <strong>PC:</strong> Nhấn phím Space để nhảy<br>
+                <strong>Mobile:</strong> Chạm màn hình để nhảy
+            </p>
+            <button class="start-btn" onclick="startGame()">Bắt đầu chơi</button>
+        </div>
+
+        <div class="game-header">
+            <div class="score">Điểm: <span id="scoreValue">0</span></div>
+        </div>
+
+        <div class="clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+        </div>
+
+        <div class="jack" id="jack">
+            <img src="images/jack.jpg" alt="Jack" class="character-img" onerror="this.style.display='none'; this.parentNode.classList.add('fallback');">
+        </div>
+        
+        <div class="ground"></div>
+
+        <div class="game-over" id="gameOver">
+            <h2>🎯 Game Over!</h2>
+            <p>Oh no jack là ba Sol</p>
+            <p>Điểm của bạn: <span id="finalScore">0</span></p>
+            <button class="restart-btn" onclick="restartGame()">Chơi lại</button>
+        </div>
+
+        <div class="instructions">
+            <span id="controls">Nhấn Space hoặc chạm màn hình để nhảy</span>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

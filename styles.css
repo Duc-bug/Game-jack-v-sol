@@ -1,0 +1,369 @@
+/* Reset và Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    user-select: none;
+}
+
+/* Game Container */
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    background: #f0f8ff;
+    border: 3px solid #333;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+/* Game Header */
+.game-header {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    z-index: 100;
+}
+
+.score {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+}
+
+/* Ground */
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, #8FBC8F, #228B22);
+    border-top: 3px solid #006400;
+}
+
+.ground::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(90deg, 
+            transparent 0px, 
+            transparent 10px, 
+            rgba(255,255,255,0.2) 10px, 
+            rgba(255,255,255,0.2) 12px);
+}
+
+/* Jack Character */
+.jack {
+    position: absolute;
+    bottom: 80px;
+    left: 50px;
+    width: 60px;
+    height: 60px;
+    background: #FF6B35;
+    border-radius: 50%;
+    transition: bottom 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.jack .character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    object-position: center;
+}
+
+.jack.fallback::before {
+    content: 'J';
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.jack.jumping {
+    bottom: 200px;
+    transform: scale(1.1);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+/* Sol Enemy */
+.sol {
+    position: absolute;
+    bottom: 80px;
+    right: -60px;
+    width: 50px;
+    height: 50px;
+    background: #9B59B6;
+    border-radius: 50%;
+    animation: moveSol 3s linear infinite;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.sol .character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    object-position: center;
+}
+
+.sol.fallback::before {
+    content: 'S';
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+@keyframes moveSol {
+    from {
+        right: -60px;
+    }
+    to {
+        right: 100%;
+    }
+}
+
+/* Clouds Animation */
+.clouds {
+    position: absolute;
+    top: 50px;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.8;
+    animation: moveClouds 15s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+}
+
+.cloud1 {
+    width: 80px;
+    height: 40px;
+    top: 20px;
+    left: -100px;
+}
+
+.cloud1::before {
+    top: -20px;
+    left: 10px;
+    width: 50px;
+    height: 50px;
+}
+
+.cloud1::after {
+    top: -10px;
+    right: 10px;
+    width: 60px;
+    height: 30px;
+}
+
+.cloud2 {
+    width: 60px;
+    height: 30px;
+    top: 80px;
+    left: -80px;
+    animation-delay: -7s;
+}
+
+.cloud2::before {
+    top: -15px;
+    left: 5px;
+    width: 40px;
+    height: 40px;
+}
+
+.cloud2::after {
+    top: -5px;
+    right: 5px;
+    width: 45px;
+    height: 25px;
+}
+
+@keyframes moveClouds {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(900px);
+    }
+}
+
+/* Game Over Screen */
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    display: none;
+    z-index: 1000;
+    border: 3px solid #FF6B35;
+}
+
+.game-over h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.game-over p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.restart-btn {
+    background: #FF6B35;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.restart-btn:hover {
+    background: #FF5722;
+}
+
+/* Start Screen */
+.start-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    z-index: 1000;
+    border: 3px solid #FF6B35;
+}
+
+.start-screen h1 {
+    color: #FF6B35;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.start-screen p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.start-btn {
+    background: #FF6B35;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.start-btn:hover {
+    background: #FF5722;
+}
+
+/* Instructions */
+.instructions {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .game-container {
+        height: 300px;
+        margin: 10px;
+    }
+    
+    .jack {
+        width: 50px;
+        height: 50px;
+        left: 30px;
+    }
+    
+    .jack.fallback::before {
+        font-size: 24px;
+    }
+    
+    .sol {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .sol.fallback::before {
+        font-size: 20px;
+    }
+    
+    .score {
+        font-size: 20px;
+    }
+    
+    .start-screen h1 {
+        font-size: 24px;
+    }
+    
+    .start-screen p {
+        font-size: 14px;
+    }
+}
